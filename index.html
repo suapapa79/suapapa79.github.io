@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RYUCO — Free B2B Trade &amp; Compliance Tools</title>
+<meta name="description" content="Free browser-based B2B trade and compliance tools: true landed cost and import cash-gap calculator, Korea market entry gate check, EU Machinery Regulation (EU) 2023/1230 scope checker, and EU Pay Transparency Directive (EU) 2023/970 deadline checker. No signup; runs in your browser.">
+<link rel="canonical" href="https://suapapa79.github.io/">
+<meta property="og:title" content="RYUCO — Free B2B Trade &amp; Compliance Tools">
+<meta property="og:description" content="Four free browser tools for importers, exporters and HR teams: landed cost &amp; cash-gap calculator, Korea market entry gate check, EU Machinery Regulation scope checker, EU Pay Transparency deadline checker.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://suapapa79.github.io/">
+<meta name="theme-color" content="#0b1220">
+<!-- naver-site-verification -->
+<!-- Placeholder: replace the line above with the <meta name="naver-site-verification" content="..."> tag issued by Naver Search Advisor. Keep it inside <head>. -->
+<script>
+(function(){
+  try {
+    var s = localStorage.getItem('ryuco-hub-theme');
+    var d = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+    document.documentElement.setAttribute('data-theme', s || (d ? 'dark' : 'light'));
+  } catch (e) {
+    document.documentElement.setAttribute('data-theme', 'light');
+  }
+})();
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  "name": "RYUCO — Free B2B Trade & Compliance Tools",
+  "description": "Free browser-based B2B trade and compliance tools: landed cost and import cash-gap calculator, Korea market entry gate check, EU Machinery Regulation (EU) 2023/1230 scope checker, EU Pay Transparency Directive (EU) 2023/970 deadline checker.",
+  "url": "https://suapapa79.github.io/",
+  "inLanguage": "en",
+  "mainEntity": {
+    "@type": "ItemList",
+    "itemListElement": [
+      {"@type": "ListItem", "position": 1, "name": "Landed Cost & Import Cash-Gap Calculator", "url": "https://suapapa79.github.io/landed-cost-calc/"},
+      {"@type": "ListItem", "position": 2, "name": "Korea Market Entry Gate Check", "url": "https://suapapa79.github.io/Korea-Entry-Check/"},
+      {"@type": "ListItem", "position": 3, "name": "EU Machinery Regulation (EU) 2023/1230 Scope Checker", "url": "https://suapapa79.github.io/EU-Machinery-Check/"},
+      {"@type": "ListItem", "position": 4, "name": "EU Pay Transparency 2027 Deadline Checker", "url": "https://suapapa79.github.io/EU-Pay-Gap-Check/"}
+    ]
+  }
+}
+</script>
+<style>
+:root{
+  --bg:#f2f5fa;
+  --bg-glow:radial-gradient(1100px 460px at 50% -140px, #dfe9fb 0%, rgba(223,233,251,0) 70%);
+  --card:#ffffff;
+  --card-2:#f8fafd;
+  --ink:#0e1726;
+  --ink-2:#33415c;
+  --muted:#5b6b85;
+  --border:#e0e6f0;
+  --border-strong:#c8d2e2;
+  --accent:#1d4ed8;
+  --accent-soft:#e9f0ff;
+  --accent-ink:#ffffff;
+  --shadow:0 1px 2px rgba(15,23,42,.05), 0 10px 28px rgba(15,23,42,.07);
+  --radius:16px;
+}
+[data-theme="dark"]{
+  --bg:#0a1120;
+  --bg-glow:radial-gradient(1100px 460px at 50% -140px, #16243d 0%, rgba(22,36,61,0) 70%);
+  --card:#111a2e;
+  --card-2:#0e1729;
+  --ink:#e8eefc;
+  --ink-2:#b9c5d9;
+  --muted:#8ea0bc;
+  --border:#22304a;
+  --border-strong:#33445f;
+  --accent:#7aa7ff;
+  --accent-soft:#17284a;
+  --accent-ink:#071022;
+  --shadow:0 1px 2px rgba(0,0,0,.3), 0 12px 30px rgba(0,0,0,.35);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",Arial,sans-serif;
+  background:var(--bg);
+  background-image:var(--bg-glow);
+  background-repeat:no-repeat;
+  color:var(--ink);
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+}
+a{color:var(--accent)}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+.site-header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:22px 0}
+.brand{display:inline-flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.14em;font-size:15px;color:var(--ink);text-decoration:none}
+.brand-dot{width:10px;height:10px;border-radius:50%;background:var(--accent);display:inline-block}
+.theme-toggle{
+  appearance:none;border:1px solid var(--border-strong);background:var(--card);color:var(--ink-2);
+  border-radius:999px;padding:8px 14px;font-size:13px;font-weight:600;cursor:pointer;line-height:1;
+}
+.theme-toggle:hover{border-color:var(--accent);color:var(--accent)}
+.hero{padding:44px 0 26px;max-width:800px}
+.kicker{margin:0 0 12px;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+h1{margin:0 0 14px;font-size:clamp(28px,5vw,44px);line-height:1.15;letter-spacing:-.02em}
+.lede{margin:0 0 10px;font-size:clamp(16px,2.2vw,19px);color:var(--ink-2)}
+.lede.ko{font-size:clamp(14px,1.9vw,16px);color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;padding:22px 0 8px}
+@media (max-width:760px){.grid{grid-template-columns:1fr}}
+.card{
+  display:flex;flex-direction:column;gap:10px;
+  background:var(--card);border:1px solid var(--border);border-radius:var(--radius);
+  padding:22px 22px 20px;box-shadow:var(--shadow);
+  transition:transform .15s ease,border-color .15s ease;
+}
+.card:hover{transform:translateY(-2px);border-color:var(--accent)}
+.card-top{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.tag{
+  display:inline-block;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;
+  color:var(--accent);background:var(--accent-soft);border-radius:999px;padding:4px 10px;
+}
+.tag.alt{color:var(--ink-2);background:var(--card-2);border:1px solid var(--border)}
+.card h2{margin:2px 0 0;font-size:19px;line-height:1.3;letter-spacing:-.01em}
+.card h2 a{color:var(--ink);text-decoration:none}
+.card h2 a:hover{color:var(--accent);text-decoration:underline}
+.card p{margin:0;font-size:14.5px;color:var(--ink-2)}
+.card p.ko{font-size:13.5px;color:var(--muted)}
+.card .actions{margin-top:auto;padding-top:10px;display:flex;flex-direction:column;gap:8px}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;text-decoration:none;
+  font-weight:700;font-size:14px;border-radius:10px;padding:10px 14px;
+  background:var(--accent);color:var(--accent-ink);border:1px solid var(--accent);
+}
+.btn:hover{filter:brightness(1.06)}
+.link-2{font-size:13.5px;font-weight:600;text-decoration:none}
+.link-2:hover{text-decoration:underline}
+.notes{margin:26px 0 8px;padding:20px 22px;border:1px dashed var(--border-strong);border-radius:var(--radius);background:var(--card-2)}
+.notes h3{margin:0 0 8px;font-size:15px}
+.notes ul{margin:0;padding-left:20px;font-size:14px;color:var(--ink-2)}
+.site-footer{padding:28px 0 44px;font-size:13px;color:var(--muted)}
+.site-footer p{margin:4px 0}
+.skip{position:absolute;left:-9999px}
+.skip:focus{left:12px;top:12px;background:var(--accent);color:var(--accent-ink);padding:8px 12px;border-radius:8px;z-index:10}
+@media (prefers-reduced-motion:reduce){.card{transition:none}}
+</style>
+</head>
+<body>
+<a class="skip" href="#tools">Skip to tools</a>
+<div class="wrap">
+<header class="site-header">
+  <a class="brand" href="/" aria-label="RYUCO"><span class="brand-dot" aria-hidden="true"></span>RYUCO</a>
+  <button id="themeToggle" class="theme-toggle" type="button" aria-label="Toggle dark or light theme">Theme</button>
+</header>
+
+<main>
+  <section class="hero">
+    <p class="kicker">Free B2B trade &amp; compliance tools</p>
+    <h1>RYUCO — Free B2B Trade &amp; Compliance Tools</h1>
+    <p class="lede">Four browser-based checkers and calculators for importers, exporters and HR teams. No signup, no upload — every tool runs in your browser.</p>
+    <p class="lede ko" lang="ko">수입·수출·컴플라이언스 실무자를 위한 무료 브라우저 도구 4종. 회원가입 없이 브라우저에서만 실행됩니다.</p>
+  </section>
+
+  <section id="tools" class="grid" aria-label="Free tools">
+
+    <article class="card">
+      <div class="card-top">
+        <span class="tag">Import costing</span>
+        <span class="tag alt" lang="en">English</span>
+      </div>
+      <h2><a href="https://suapapa79.github.io/landed-cost-calc/">Landed Cost &amp; Import Cash-Gap Calculator</a></h2>
+      <p>True landed cost per unit (FOB/CIF, duty, freight, insurance, brokerage), suggested list price, +5% price-increase volume tolerance, and import payment-terms cash-gap days (T/T 30/70, L/C at sight, O/A 60).</p>
+      <p class="ko" lang="ko">수입 원가(도착원가)와 결제조건 현금 갭을 계산하는 무료 도구</p>
+      <div class="actions">
+        <a class="btn" href="https://suapapa79.github.io/landed-cost-calc/">Open the calculator →</a>
+        <a class="link-2" href="https://suapapa79.github.io/landed-cost-calc/blog/true-landed-cost-cash-gap.html">Read: How to Calculate True Landed Cost and Cash-Gap Days (formula + worked example) →</a>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="card-top">
+        <span class="tag">Korea market entry</span>
+        <span class="tag alt" lang="en">English</span>
+      </div>
+      <h2><a href="https://suapapa79.github.io/Korea-Entry-Check/">Korea Market Entry Gate Check</a></h2>
+      <p>Five gates before the deposit leaves: who sells and imports, product clearance (KC, MFDS, HFF, cosmetics), Korean labelling, claims boundary, route and customs.</p>
+      <p class="ko" lang="ko">한국 시장 진입 전 확인해야 할 5단계 사전 체크</p>
+      <div class="actions">
+        <a class="btn" href="https://suapapa79.github.io/Korea-Entry-Check/">Open the checker →</a>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="card-top">
+        <span class="tag">EU machinery</span>
+        <span class="tag alt" lang="ko">한국어</span>
+      </div>
+      <h2><a href="https://suapapa79.github.io/EU-Machinery-Check/" lang="ko">EU 기계규정 (EU) 2023/1230 적용 대상·적합성평가 경로 체크기</a></h2>
+      <p lang="en">EU Machinery Regulation (EU) 2023/1230 applies in full from 20 January 2027. Answer 15 yes / no / unknown questions to see whether the regulation applies and which conformity-assessment route (Module A / B+C / G / H, Notified Body) fits.</p>
+      <p class="ko" lang="ko">15개 질문에 답하면 적용 여부와 적합성평가 경로를 즉시 판정합니다.</p>
+      <div class="actions">
+        <a class="btn" href="https://suapapa79.github.io/EU-Machinery-Check/" lang="ko">체크기 열기 →</a>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="card-top">
+        <span class="tag">EU pay transparency</span>
+        <span class="tag alt" lang="en">English</span>
+      </div>
+      <h2><a href="https://suapapa79.github.io/EU-Pay-Gap-Check/">EU Pay Transparency 2027 Deadline Checker</a></h2>
+      <p>Directive (EU) 2023/970: check whether EU pay-gap reporting applies to your headcount and your first deadline (7 June 2027 or 7 June 2031), and test one category of workers for the ≥5% Article 10 joint pay assessment trigger.</p>
+      <p class="ko" lang="ko">EU 임금투명성 지침 신고 기한과 5% 임금격차 기준 해당 여부 체크</p>
+      <div class="actions">
+        <a class="btn" href="https://suapapa79.github.io/EU-Pay-Gap-Check/">Open the checker →</a>
+      </div>
+    </article>
+
+  </section>
+
+  <section class="notes" aria-label="About these tools">
+    <h3>About these tools</h3>
+    <ul>
+      <li>All four tools are free and run entirely in your browser — no account, no sign-up.</li>
+      <li>They give a quick first-pass answer to scope and cost questions; they are not legal, tax or customs advice.</li>
+      <li>Each tool page is available in its own language: three in English, the EU Machinery checker in Korean.</li>
+    </ul>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <p>© 2026 RYUCO. Free B2B trade &amp; compliance tools.</p>
+</footer>
+</div>
+<script>
+(function(){
+  var btn = document.getElementById('themeToggle');
+  if (!btn) return;
+  function label(){
+    var t = document.documentElement.getAttribute('data-theme') === 'dark' ? 'Light theme' : 'Dark theme';
+    btn.textContent = t;
+    btn.setAttribute('aria-label', 'Switch to ' + t.toLowerCase());
+  }
+  label();
+  btn.addEventListener('click', function(){
+    var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', next);
+    try { localStorage.setItem('ryuco-hub-theme', next); } catch (e) {}
+    label();
+  });
+})();
+</script>
+</body>
+</html>
