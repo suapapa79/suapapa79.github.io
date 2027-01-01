@@ -1,0 +1,831 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CBM·항공 부피중량·컨테이너 추천 계산기 (무료) | RYUCO</title>
+<meta name="description" content="박스 치수·수량·실중량을 넣으면 총 CBM, 해상 LCL R/T(W/M), 항공 부피중량(÷6000), 특송(÷5000), 20GP·40GP·40HC·45HC 필요 대수와 Cube-out/Weight-out 판정, LCL vs FCL 손익분기를 바로 계산합니다. 무료, 회원가입 없이 브라우저에서만 실행.">
+<link rel="canonical" href="https://suapapa79.github.io/cbm-calc/">
+<meta name="theme-color" content="#0b1220">
+<meta property="og:title" content="CBM·항공 부피중량·컨테이너 추천 계산기 | RYUCO">
+<meta property="og:description" content="총 CBM·해상 W/M·항공 부피중량(6,000)·특송(5,000)·컨테이너 4종 필요 대수·LCL vs FCL 손익분기를 한 번에 계산하는 무료 웹 도구.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://suapapa79.github.io/cbm-calc/">
+<meta property="og:locale" content="ko_KR">
+<script>
+(function(){
+  try {
+    var s = localStorage.getItem('ryuco-hub-theme');
+    var d = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+    document.documentElement.setAttribute('data-theme', s || (d ? 'dark' : 'light'));
+  } catch (e) {
+    document.documentElement.setAttribute('data-theme', 'light');
+  }
+})();
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "CBM·항공 부피중량·컨테이너 추천 계산기",
+  "url": "https://suapapa79.github.io/cbm-calc/",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "웹 브라우저 (PC·모바일)",
+  "inLanguage": "ko",
+  "isAccessibleForFree": true,
+  "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"},
+  "description": "박스 치수·수량·실중량으로 총 CBM, 해상 LCL R/T(W/M), 항공 부피중량(÷6000), 특송 부피중량(÷5000), ISO 668 컨테이너 4종 필요 대수·적재율·Cube-out/Weight-out 판정, LCL vs FCL 손익분기를 계산하는 무료 웹 도구.",
+  "featureList": [
+    "SKU별 치수 단위(cm/mm/in) 혼용 입력과 총 CBM·실중량·밀도 계산",
+    "해상 LCL W/M(1,000kg=1CBM), 항공 부피중량 6,000cm³/kg, 특송 5,000cm³/kg 청구중량 비교",
+    "20GP·40GP·40HC·45HC 필요 대수·적재율·추천 유형과 LCL vs FCL 손익분기 CBM",
+    "LCL·FCL·부대비를 넣은 현재 화물 기준 최종 추천"
+  ],
+  "publisher": {"@type": "Organization", "name": "RYUCO"}
+}
+</script>
+<style>
+:root{
+  --bg:#f2f5fa;
+  --bg-glow:radial-gradient(1100px 460px at 50% -140px, #dfe9fb 0%, rgba(223,233,251,0) 70%);
+  --card:#ffffff;
+  --card-2:#f8fafd;
+  --ink:#0e1726;
+  --ink-2:#33415c;
+  --muted:#5b6b85;
+  --border:#e0e6f0;
+  --border-strong:#c8d2e2;
+  --accent:#1d4ed8;
+  --accent-soft:#e9f0ff;
+  --accent-ink:#ffffff;
+  --ok:#0f7b4a;
+  --ok-bg:#e6f6ee;
+  --warn:#8a5a00;
+  --warn-bg:#fff4d6;
+  --bad:#b42318;
+  --bad-bg:#fdeceb;
+  --input:#ffffff;
+  --shadow:0 1px 2px rgba(15,23,42,.05), 0 10px 28px rgba(15,23,42,.07);
+  --radius:16px;
+}
+[data-theme="dark"]{
+  --bg:#0a1120;
+  --bg-glow:radial-gradient(1100px 460px at 50% -140px, #16243d 0%, rgba(22,36,61,0) 70%);
+  --card:#111a2e;
+  --card-2:#0e1729;
+  --ink:#e8eefc;
+  --ink-2:#b9c5d9;
+  --muted:#8ea0bc;
+  --border:#22304a;
+  --border-strong:#33445f;
+  --accent:#7aa7ff;
+  --accent-soft:#17284a;
+  --accent-ink:#071022;
+  --ok:#6ee7a8;
+  --ok-bg:#123326;
+  --warn:#ffd479;
+  --warn-bg:#3a2d0c;
+  --bad:#ff9c94;
+  --bad-bg:#3c1512;
+  --input:#0d1526;
+  --shadow:0 1px 2px rgba(0,0,0,.3), 0 12px 30px rgba(0,0,0,.35);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",Arial,sans-serif;
+  background:var(--bg);
+  background-image:var(--bg-glow);
+  background-repeat:no-repeat;
+  color:var(--ink);
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+  word-break:keep-all;
+}
+a{color:var(--accent)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+.site-header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 0;flex-wrap:wrap}
+.brand{display:inline-flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.14em;font-size:15px;color:var(--ink);text-decoration:none}
+.brand-dot{width:10px;height:10px;border-radius:50%;background:var(--accent);display:inline-block}
+.nav{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.nav a.navlink{font-size:13px;font-weight:600;text-decoration:none;padding:7px 12px;border-radius:999px;border:1px solid var(--border-strong);color:var(--ink-2);background:var(--card)}
+.nav a.navlink:hover{border-color:var(--accent);color:var(--accent)}
+.theme-toggle{appearance:none;border:1px solid var(--border-strong);background:var(--card);color:var(--ink-2);border-radius:999px;padding:7px 12px;font-size:13px;font-weight:600;cursor:pointer;line-height:1.2}
+.theme-toggle:hover{border-color:var(--accent);color:var(--accent)}
+.hero{padding:26px 0 10px;max-width:860px}
+.kicker{margin:0 0 10px;font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--accent)}
+h1{margin:0 0 12px;font-size:clamp(26px,4.6vw,40px);line-height:1.18;letter-spacing:-.02em}
+.lede{margin:0 0 8px;font-size:clamp(15px,2.1vw,17.5px);color:var(--ink-2)}
+.lede.small{font-size:13.5px;color:var(--muted)}
+.layout{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:18px;padding:14px 0 6px;align-items:start}
+@media (max-width:920px){.layout{grid-template-columns:1fr}}
+.panel{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow);margin:0 0 18px}
+.panel h2{margin:0 0 4px;font-size:17px;letter-spacing:-.01em}
+.panel .sub{margin:0 0 14px;font-size:13px;color:var(--muted)}
+.panel.result{position:sticky;top:14px}
+@media (max-width:920px){.panel.result{position:static}}
+.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 12px;margin-top:12px}
+@media (max-width:520px){.form-grid{grid-template-columns:1fr}}
+.field{display:flex;flex-direction:column;gap:4px;min-width:0}
+.field > span.lbl{font-size:12.5px;font-weight:600;color:var(--ink-2)}
+.field .hint{font-size:11.5px;color:var(--muted);font-weight:500}
+.control{display:flex;align-items:center;border:1px solid var(--border-strong);border-radius:10px;background:var(--input);overflow:hidden}
+.control:focus-within{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.control input,.control select{flex:1;min-width:0;border:0;outline:0;background:transparent;color:var(--ink);font:inherit;font-size:14.5px;padding:9px 10px;text-align:right;font-variant-numeric:tabular-nums}
+.control select{text-align:left;padding-right:6px;cursor:pointer}
+.control .unit{flex:none;padding:0 10px 0 2px;font-size:12px;color:var(--muted)}
+.field select.plain{width:100%;border:1px solid var(--border-strong);border-radius:10px;background:var(--input);color:var(--ink);font:inherit;font-size:14px;padding:9px 8px}
+.field select.plain:focus{outline:0;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.form-sep{grid-column:1/-1;margin:8px 0 0;font-size:12.5px;font-weight:700;color:var(--accent);letter-spacing:.02em}
+.form-sep small{font-weight:500;color:var(--muted)}
+
+/* result */
+.banner{border-radius:12px;padding:14px 16px;margin:10px 0 14px;border:1px solid var(--border);background:var(--card-2)}
+.banner.ok{background:var(--ok-bg);border-color:transparent}
+.banner.warn{background:var(--warn-bg);border-color:transparent}
+.banner.bad{background:var(--bad-bg);border-color:transparent}
+.banner .verdict{display:block;font-size:14px;font-weight:800;margin-bottom:6px}
+.banner.ok .verdict{color:var(--ok)}
+.banner.warn .verdict{color:var(--warn)}
+.banner.bad .verdict{color:var(--bad)}
+.banner .big{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.banner .big strong{font-size:clamp(26px,4vw,34px);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.banner .big .m{font-size:15px;font-weight:700;color:var(--ink-2)}
+.kv{display:grid;grid-template-columns:1fr auto;gap:0;margin:0}
+.kv > div{display:flex;justify-content:space-between;gap:10px;padding:7px 2px;border-bottom:1px dashed var(--border);font-size:13.5px}
+.kv > div:last-child{border-bottom:0}
+.kv > div span:first-child{color:var(--ink-2)}
+.kv > div span:last-child{font-weight:600;font-variant-numeric:tabular-nums;text-align:right}
+.kv .em span:last-child{font-weight:800}
+.kv .sep-row{grid-column:1/-1;height:6px;padding:0;border-bottom:1px solid var(--border-strong);margin:4px 0}
+.asof{font-size:11.5px;font-weight:600;color:var(--muted);margin-left:6px}
+.pill{display:inline-block;font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--accent-soft);color:var(--accent);margin-left:6px;vertical-align:1px}
+
+/* tables */
+.tablewrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--border);border-radius:12px;margin-top:10px}
+table.data{width:100%;border-collapse:collapse;font-size:13px;min-width:620px}
+table.data th,table.data td{padding:8px 10px;text-align:right;border-bottom:1px solid var(--border);white-space:nowrap;font-variant-numeric:tabular-nums}
+table.data th{background:var(--card-2);color:var(--ink-2);font-size:12px;font-weight:700;text-align:right;position:sticky;top:0}
+table.data th:first-child,table.data td:first-child{text-align:left;white-space:normal}
+table.data th:last-child,table.data td:last-child{text-align:center}
+table.data tbody tr:last-child td{border-bottom:0}
+table.data tr.best td{background:var(--ok-bg);font-weight:700}
+table.data tr.sel td{box-shadow:inset 0 0 0 9999px color-mix(in srgb, var(--accent) 7%, transparent)}
+table.data td.neg{color:var(--bad);font-weight:700}
+table.data td.pos{color:var(--ok);font-weight:700}
+
+/* SKU input rows */
+.sku-head,.sku-row{display:grid;grid-template-columns:minmax(140px,2.2fr) repeat(3,minmax(54px,.72fr)) 66px minmax(78px,.9fr) minmax(60px,.8fr) 54px 54px 30px;gap:6px;align-items:end}
+.sku-head{padding:0 2px 4px;font-size:11.5px;font-weight:700;color:var(--muted);text-align:right}
+.sku-head span:nth-child(1){text-align:left}
+.sku-head span:nth-child(5){text-align:center}
+.sku-head span:nth-child(8),.sku-head span:nth-child(9){text-align:center}
+.sku-row{padding:6px 0;border-bottom:1px dashed var(--border)}
+.sku-row .f{display:flex;flex-direction:column;min-width:0}
+.sku-row .f > span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.sku-row input,.sku-row select{width:100%;min-width:0;border:1px solid var(--border-strong);border-radius:8px;background:var(--input);color:var(--ink);font:inherit;font-size:13px;padding:7px 6px;text-align:right;font-variant-numeric:tabular-nums}
+.sku-row .f-name input{text-align:left}
+.sku-row input:focus,.sku-row select:focus{outline:0;border-color:var(--accent);box-shadow:0 0 0 2px var(--accent-soft)}
+.sku-row .del{height:33px;border:1px solid var(--border-strong);background:var(--card-2);color:var(--muted);border-radius:8px;cursor:pointer;font-size:13px;line-height:1}
+.sku-row .del:hover{color:var(--bad);border-color:var(--bad)}
+.sku-out{grid-column:1/-1;font-size:12px;color:var(--muted);padding:2px 2px 0;text-align:right;font-variant-numeric:tabular-nums}
+.sku-out b{color:var(--ink-2)}
+.sku-out.bad{color:var(--bad)}
+@media (max-width:900px){
+  .sku-head{display:none}
+  .sku-row{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:12px;border:1px solid var(--border);border-radius:12px;background:var(--card-2);margin-bottom:10px}
+  .sku-row .f > span{position:static;width:auto;height:auto;overflow:visible;clip:auto;display:block;font-size:11.5px;color:var(--muted);margin-bottom:2px;line-height:1.3}
+  .sku-row .f-name{grid-column:1/-1}
+  .sku-row .del{grid-column:1/-1;height:32px}
+  .sku-row .del::after{content:" 이 품목 삭제";font-size:12px;font-weight:600}
+  .sku-out{text-align:left}
+}
+.btnrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;align-items:center}
+.btn{appearance:none;border:1px solid var(--accent);background:var(--accent);color:var(--accent-ink);font:inherit;font-size:13.5px;font-weight:700;border-radius:10px;padding:9px 14px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+.btn:hover{filter:brightness(1.06)}
+.btn.ghost{background:var(--card);color:var(--accent)}
+.btn.ghost:hover{background:var(--accent-soft);filter:none}
+
+/* summary tiles */
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:12px}
+@media (max-width:860px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.tile{border:1px solid var(--border);border-radius:12px;padding:12px 12px 10px;background:var(--card-2);min-width:0}
+.tile .t{font-size:11.5px;font-weight:600;color:var(--muted);display:block;margin-bottom:2px}
+.tile .v{font-size:clamp(17px,2.4vw,22px);font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums;display:block;line-height:1.25}
+.tile .v small{font-size:12px;font-weight:600;color:var(--muted);letter-spacing:0}
+.tile .n{font-size:11.5px;color:var(--muted);display:block;margin-top:3px;line-height:1.4}
+.tile.hero-tile{background:var(--accent-soft);border-color:transparent}
+.tile.hero-tile .t{color:var(--accent)}
+.tile.wide{grid-column:span 2}
+@media (max-width:520px){.tile.wide{grid-column:1/-1}}
+.rec{border-radius:12px;padding:12px 14px;margin-top:12px;background:var(--ok-bg);font-size:13.5px;line-height:1.55}
+.rec b{font-size:15px}
+.rec .why{display:block;color:var(--ink-2);font-size:12.5px}
+
+.notes{margin:8px 0 10px;padding:20px 22px;border:1px dashed var(--border-strong);border-radius:var(--radius);background:var(--card-2);font-size:13.5px;color:var(--ink-2)}
+.notes h2,.notes h3{margin:0 0 8px;font-size:15px;color:var(--ink)}
+.notes h3:not(:first-child){margin-top:16px}
+.notes ul,.notes ol{margin:0;padding-left:20px}
+.notes li{margin:4px 0}
+.notes p{margin:6px 0}
+.notes code{font-size:12.5px;background:var(--accent-soft);padding:1px 5px;border-radius:5px}
+.cta{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px}
+.site-footer{padding:24px 0 44px;font-size:12.5px;color:var(--muted)}
+.site-footer p{margin:3px 0}
+.skip{position:absolute;left:-9999px}
+.skip:focus{left:12px;top:12px;background:var(--accent);color:var(--accent-ink);padding:8px 12px;border-radius:8px;z-index:10}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+table.data th.txt,table.data td.txt{text-align:left;white-space:normal}
+.sku-list{margin-top:12px}
+.rowcount{font-size:12px;color:var(--muted)}
+details.more{margin-top:10px}
+details.more summary{cursor:pointer;font-size:13px;font-weight:700;color:var(--accent)}
+</style>
+</head>
+<body>
+<a class="skip" href="#cargo">화물 입력으로 건너뛰기</a>
+<div class="wrap">
+<header class="site-header">
+  <a class="brand" href="https://suapapa79.github.io/" aria-label="RYUCO 무료 도구 허브"><span class="brand-dot" aria-hidden="true"></span>RYUCO</a>
+  <nav class="nav" aria-label="도구 이동">
+    <a class="navlink" href="https://suapapa79.github.io/seller-margin-calc/">단건 마진 계산기</a>
+    <a class="navlink" href="https://suapapa79.github.io/">무료 도구 전체</a>
+    <button id="themeToggle" class="theme-toggle" type="button" aria-label="밝은/어두운 테마 전환">테마</button>
+  </nav>
+</header>
+
+<main>
+  <section class="hero">
+    <p class="kicker">무료 계산기 · 국제물류 CBM</p>
+    <h1>CBM·항공 부피중량·컨테이너 추천 계산기</h1>
+    <p class="lede">박스 치수·수량·실중량만 넣으면 <b>총 CBM, 해상 LCL R/T(W/M), 항공 부피중량(÷6,000), 특송 부피중량(÷5,000), 20GP·40GP·40HC·45HC 필요 대수와 추천 컨테이너, LCL vs FCL 손익분기</b>를 바로 계산합니다.</p>
+    <p class="lede small">회원가입·설치 없이 브라우저에서만 계산하며, 입력값은 어디에도 전송·저장되지 않습니다. 규격 기준: ISO 668 · IATA TACT 3.9.4 · 해상 LCL W/M 관행.</p>
+  </section>
+
+  <section class="panel" id="cargo" aria-labelledby="h-cargo">
+    <h2 id="h-cargo">1 · 화물 입력 <span class="asof">박스(외포장) 외곽 실측 기준</span></h2>
+    <p class="sub">행마다 치수 단위(cm / mm / in)를 고를 수 있습니다. 예시 3행이 채워져 있으니 실제 화물로 바꾸세요. 품목은 최대 20행까지 추가할 수 있습니다.</p>
+    <div class="form-grid" style="margin-top:4px">
+      <label class="field">
+        <span class="lbl">실무 여유율 <span class="hint">(적재 손실·틈새·도어 여유, 권장 80~90%)</span></span>
+        <span class="control"><input id="s-fill" type="number" inputmode="decimal" min="50" max="100" step="1" value="85"><span class="unit">%</span></span>
+      </label>
+      <label class="field">
+        <span class="lbl">최대적재중량 사용률 <span class="hint">(컨테이너 문 표기 MGW−TARE 보정)</span></span>
+        <span class="control"><input id="s-use" type="number" inputmode="decimal" min="50" max="100" step="1" value="100"><span class="unit">%</span></span>
+      </label>
+    </div>
+
+    <div class="sku-list">
+      <div class="sku-head" aria-hidden="true">
+        <span>품명</span><span>가로</span><span>세로</span><span>높이</span><span>단위</span><span>박스당 실중량(kg)</span><span>박스 수량</span><span>적층</span><span>회전</span><span></span>
+      </div>
+      <div id="sku-rows"></div>
+    </div>
+    <div class="btnrow">
+      <button type="button" class="btn ghost" id="add-sku">+ 품목 추가</button>
+      <span class="rowcount" id="rowcount"></span>
+    </div>
+  </section>
+
+  <section class="panel" aria-labelledby="h-sum" aria-live="polite">
+    <h2 id="h-sum">2 · 청구중량 요약 <span class="asof">화물 전체 합산 기준</span></h2>
+    <p class="sub">해상 LCL은 1 R/T = MAX(1 CBM, 1,000 kg), 항공은 6,000cm³/kg, 특송(FedEx·DHL Express 등)은 5,000cm³/kg 제수를 씁니다.</p>
+    <div class="tiles">
+      <div class="tile"><span class="t">총 박스 수</span><span class="v" id="o-boxes">–</span><span class="n">Σ 박스 수량</span></div>
+      <div class="tile hero-tile"><span class="t">총 CBM</span><span class="v" id="o-cbm">–</span><span class="n">Σ(박스 CBM × 수량)</span></div>
+      <div class="tile"><span class="t">총 실중량</span><span class="v" id="o-weight">–</span><span class="n">포장 포함</span></div>
+      <div class="tile"><span class="t">화물 밀도</span><span class="v" id="o-density">–</span><span class="n">총 실중량 ÷ 총 CBM</span></div>
+      <div class="tile wide"><span class="t">해상 LCL R/T (W/M)</span><span class="v" id="o-rt">–</span><span class="n" id="o-sea-verdict">–</span></div>
+      <div class="tile"><span class="t">항공 부피중량 (÷6,000)</span><span class="v" id="o-airvol">–</span><span class="n">IATA TACT 3.9.4</span></div>
+      <div class="tile"><span class="t">항공 청구중량</span><span class="v" id="o-aircharge">–</span><span class="n" id="o-air-verdict">–</span></div>
+      <div class="tile"><span class="t">특송 부피중량 (÷5,000)</span><span class="v" id="o-expvol">–</span><span class="n">국제특송 제수</span></div>
+      <div class="tile"><span class="t">특송 청구중량</span><span class="v" id="o-expcharge">–</span><span class="n">화물 전체 합산 기준</span></div>
+      <div class="tile"><span class="t">최대 단일 SKU CBM</span><span class="v" id="o-maxsku">–</span><span class="n">혼적·분할 검토 참고</span></div>
+    </div>
+  </section>
+
+  <section class="panel" aria-labelledby="h-cont">
+    <h2 id="h-cont">3 · 컨테이너 추천 <span class="asof">ISO 668 · 20GP / 40GP / 40HC / 45HC</span></h2>
+    <p class="sub">이론 용적 = 내부 치수(L×W×H) 계산값, 실무 적재가능 용적 = 이론 용적 × 여유율, 최대적재중량 = 선사 공개 사양 × 사용률. 필요 대수 = MAX(용적 기준, 중량 기준) 올림.</p>
+    <div class="rec" id="o-rec" hidden></div>
+    <div class="tablewrap">
+      <table class="data" id="t-cont-table">
+        <thead><tr>
+          <th scope="col">컨테이너</th><th scope="col">이론 용적 (m³)</th><th scope="col">실무 적재가능 (m³)</th><th scope="col">최대적재중량 (kg)</th><th scope="col">용적 기준 대수</th><th scope="col">중량 기준 대수</th><th scope="col">필요 대수</th><th scope="col">용적 적재율</th><th scope="col">중량 적재율</th><th scope="col" class="txt">판정</th><th scope="col">잔여 용적 (m³)</th>
+        </tr></thead>
+        <tbody id="t-cont"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="panel" aria-labelledby="h-lcl">
+    <h2 id="h-lcl">4 · LCL vs FCL 손익분기 <span class="asof">현재 화물 기준</span></h2>
+    <p class="sub">LCL 총비용 = MAX(R/T, 최저 청구) × LCL 단가 × 환율 + (공통 + LCL 전용 부대비). FCL 총비용 = 필요 대수 × (운임 × 환율 + 대당 부대비) + 공통 부대비. 아래 기본값은 연습용 예시이니 실제 포워더 견적으로 바꾸세요.</p>
+    <div class="form-grid">
+      <label class="field">
+        <span class="lbl">기준 환율 (원/USD)</span>
+        <span class="control"><input id="l-fx" type="number" inputmode="decimal" min="0" step="10" value="1400"><span class="unit">원</span></span>
+      </label>
+      <label class="field">
+        <span class="lbl">해상 LCL 운임 단가 (USD/R/T)</span>
+        <span class="control"><input id="l-rate" type="number" inputmode="decimal" min="0" step="1" value="45"><span class="unit">USD</span></span>
+      </label>
+      <label class="field">
+        <span class="lbl">LCL 최저 청구 (R/T)</span>
+        <span class="control"><input id="l-min" type="number" inputmode="decimal" min="0" step="0.5" value="1"><span class="unit">R/T</span></span>
+      </label>
+      <label class="field">
+        <span class="lbl">공통 부대비 <span class="hint">(창고·수출운송·통관·보험 등)</span></span>
+        <span class="control"><input id="l-common" type="number" inputmode="decimal" min="0" step="10000" value="715000"><span class="unit">원</span></span>
+      </label>
+      <label class="field">
+        <span class="lbl">LCL 전용 부대비 <span class="hint">(CFS·THC·B/L 서류)</span></span>
+        <span class="control"><input id="l-only" type="number" inputmode="decimal" min="0" step="10000" value="225000"><span class="unit">원</span></span>
+      </label>
+      <label class="field">
+        <span class="lbl">FCL 대당 부대비 <span class="hint">(THC·도열·서류, 원/대)</span></span>
+        <span class="control"><input id="l-fclfixed" type="number" inputmode="decimal" min="0" step="10000" value="480000"><span class="unit">원</span></span>
+      </label>
+      <label class="field">
+        <span class="lbl">20GP 해상 FCL 운임 (USD/대)</span>
+        <span class="control"><input id="l-f20gp" type="number" inputmode="decimal" min="0" step="10" value="1250"><span class="unit">USD</span></span>
+      </label>
+      <label class="field">
+        <span class="lbl">40GP 해상 FCL 운임 (USD/대)</span>
+        <span class="control"><input id="l-f40gp" type="number" inputmode="decimal" min="0" step="10" value="1950"><span class="unit">USD</span></span>
+      </label>
+      <label class="field">
+        <span class="lbl">40HC 해상 FCL 운임 (USD/대)</span>
+        <span class="control"><input id="l-f40hc" type="number" inputmode="decimal" min="0" step="10" value="2050"><span class="unit">USD</span></span>
+      </label>
+      <label class="field">
+        <span class="lbl">45HC 해상 FCL 운임 (USD/대)</span>
+        <span class="control"><input id="l-f45hc" type="number" inputmode="decimal" min="0" step="10" value="2450"><span class="unit">USD</span></span>
+      </label>
+    </div>
+
+    <div class="tiles" style="margin-top:14px">
+      <div class="tile wide hero-tile"><span class="t">최종 추천 (현재 화물)</span><span class="v" id="o-lcl-rec" style="font-size:clamp(15px,2vw,19px)">–</span><span class="n" id="o-lcl-pos">–</span></div>
+      <div class="tile"><span class="t">LCL 총비용</span><span class="v" id="o-lcl-total">–</span><span class="n" id="o-lcl-rt">–</span></div>
+      <div class="tile"><span class="t">최저 FCL 총비용</span><span class="v" id="o-lcl-minfcl">–</span><span class="n" id="o-lcl-mincode">–</span></div>
+    </div>
+    <div class="tablewrap">
+      <table class="data" id="t-lcl-table">
+        <thead><tr>
+          <th scope="col">컨테이너</th><th scope="col">FCL 운임 (USD/대)</th><th scope="col">1대 총비용 (원)</th><th scope="col">현재 화물 필요 대수</th><th scope="col">FCL 총비용 (원)</th><th scope="col">LCL 총비용 (원)</th><th scope="col">FCL − LCL (원)</th><th scope="col">손익분기 CBM (1대)</th><th scope="col">실무 적재가능 CBM</th><th scope="col" class="txt">손익분기 판정</th>
+        </tr></thead>
+        <tbody id="t-lcl"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="notes" aria-label="기준과 한계">
+    <h2>표준 규격과 계산 가정</h2>
+    <ul>
+      <li><b>컨테이너 내부 치수(ISO 668:2020 · 선사 공개 사양)</b> — 20GP 5,898×2,352×2,393mm · 적재 28,250kg / 40GP 12,032×2,352×2,393mm · 26,740kg / 40HC 12,032×2,352×2,698mm · 26,580kg / 45HC 13,556×2,352×2,698mm · 25,780kg. 제조사·선사별 편차가 있어 사용률(%)로 보정하세요. 45ft는 국가·연안·터미널별 취급 제한이 있을 수 있습니다.</li>
+      <li><b>항공</b> — IATA TACT Rules 3.9.4: 부피중량(kg) = L×W×H(cm) ÷ 6,000. 1 CBM ≈ 166.7kg이 실중량·부피중량 전환점입니다. 실제 항공사 규정(치수 반올림, 0.5kg 올림, 특약 제수)에 따라 달라질 수 있습니다.</li>
+      <li><b>특송</b> — FedEx·DHL Express 등 5,000cm³/kg. 피스별 반올림 등 운송사 규정은 반영하지 않았습니다.</li>
+      <li><b>해상 LCL</b> — 1 R/T = MAX(1 CBM, 1,000kg), 최저 1 R/T 관행. 라인별 W/M을 단순 합산하지 말고 화물 전체 합산값을 쓰세요.</li>
+      <li>CBM은 포장(박스) 외곽 실측 기준입니다. 팔레트 적재 시 팔레트 외곽·높이가 포함된 CBM이 CFS에서 계측될 수 있습니다.</li>
+      <li>손익분기 CBM = (1대 총비용 + 공통 부대비 − LCL 고정·부대비) ÷ (LCL 단가 × 환율). 실무 적재가능 CBM보다 크면 그 유형은 용량 한계 안에서 LCL이 계속 유리합니다.</li>
+      <li>운임·부대비 기본값은 연습용 가상 값입니다. 목적지 THC·수입 관세·부가세·국내 배송비는 이 계산기에 없습니다.</li>
+    </ul>
+    <h3>면책</h3>
+    <p>이 계산기는 범용 참고용 시뮬레이터이며 관세사·물류·무역 자문이 아닙니다. 실제 운임·청구중량·적재 가능 수량은 선사·포워더·관세사 확인값을 따르세요.</p>
+    <h3>다음 단계</h3>
+    <p>SKU 25행·컨테이너별 단독 적재 한도·팔레트 적재·운임 배부(3기준)·패킹 리포트까지 담은 엑셀 풀버전은 크몽에 곧 오픈할 예정입니다. 그 전에 다른 무료 도구도 써 보세요.</p>
+    <div class="cta">
+      <a class="btn ghost" href="https://suapapa79.github.io/seller-margin-calc/">단건 마진 빠른 계산기 →</a>
+      <a class="btn ghost" href="https://suapapa79.github.io/">무료 도구 전체 보기 →</a>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <p>© 2027 RYUCO — 무료 판매·물류 계산기. 입력값은 브라우저 밖으로 전송되지 않습니다.</p>
+</footer>
+</div>
+
+<script>
+/* RYUCO — CBM·항공 부피중량·컨테이너 추천 계산기: 순수 계산 코어 (DOM 의존 없음)
+   공식 출처: studio/lab-experiments/kmong-02-cbm-container-calc (실무 물류·컨테이너 CBM·운임배부 계산기 KR v1.0)
+   - 01_규격기준표 / 03_CBM_청구중량 / 04_컨테이너_적재시뮬 / 07_LCL_vs_FCL_손익분기 시트의 검증된 수식을 그대로 옮김
+   - 표준: ISO 668:2020, Hapag-Lloyd Container Specification, Cargo 4S, IATA TACT 3.9.4 (6,000cm³/kg), 특송 5,000cm³/kg, 해상 LCL W/M 1,000kg=1CBM */
+var CBM_DATA = {
+  CONTAINERS: [
+    { code: "20GP", L: 5898, W: 2352, H: 2393, payload: 28250 },
+    { code: "40GP", L: 12032, W: 2352, H: 2393, payload: 26740 },
+    { code: "40HC", L: 12032, W: 2352, H: 2698, payload: 26580 },
+    { code: "45HC", L: 13556, W: 2352, H: 2698, payload: 25780 }
+  ],
+  UNITS: { cm: 1, mm: 0.1, "in": 2.54 },
+  AIR_DIVISOR: 6000,
+  EXPRESS_DIVISOR: 5000,
+  WM_KG_PER_RT: 1000
+};
+
+function cRound(x, d) {
+  if (typeof x !== "number" || !isFinite(x)) return 0;
+  var f = Math.pow(10, d);
+  var r = Math.round(Math.abs(x) * f + 1e-9);
+  return (x < 0 ? -r : r) / f;
+}
+
+function cNum(v, dflt) {
+  var n = typeof v === "number" ? v : parseFloat(v);
+  if (!isFinite(n)) return dflt || 0;
+  return n;
+}
+
+/* 화물 1건(박스 단위 SKU 행) 계산 — 03 시트 행 공식 */
+function calcSku(row) {
+  row = row || {};
+  var unit = row.unit || "cm";
+  var f = CBM_DATA.UNITS[unit];
+  if (typeof f !== "number") f = 1;
+  var L = cNum(row.L, 0), W = cNum(row.W, 0), H = cNum(row.H, 0);
+  var qty = cNum(row.qty, 0);
+  var wt = cNum(row.weight, 0);
+  var valid = (L > 0 && W > 0 && H > 0 && qty > 0);
+  var Lc = valid ? cRound(L * f, 2) : 0;
+  var Wc = valid ? cRound(W * f, 2) : 0;
+  var Hc = valid ? cRound(H * f, 2) : 0;
+  var boxCbm = valid ? cRound(Lc * Wc * Hc / 1000000, 4) : 0;
+  var totalCbm = valid ? cRound(boxCbm * qty, 4) : 0;
+  var totalWt = valid ? cRound(wt * qty, 2) : 0;
+  var airVol = valid ? cRound(totalCbm * 1000000 / CBM_DATA.AIR_DIVISOR, 2) : 0;
+  var expressVol = valid ? cRound(totalCbm * 1000000 / CBM_DATA.EXPRESS_DIVISOR, 2) : 0;
+  return {
+    valid: valid, name: row.name || "",
+    Lc: Lc, Wc: Wc, Hc: Hc, boxCbm: boxCbm, qty: qty,
+    totalCbm: totalCbm, totalWt: totalWt,
+    wmLine: Math.max(totalCbm, totalWt / 1000),
+    airVol: airVol, expressVol: expressVol,
+    airCharge: Math.max(totalWt, airVol),
+    density: totalCbm > 0 ? cRound(totalWt / totalCbm, 1) : 0
+  };
+}
+
+/* 전체 화물 합산 — 03 시트 합계·청구 기준 블록 */
+function summarizeCargo(rows) {
+  rows = rows || [];
+  var perSku = [];
+  var boxes = 0, cbm = 0, weight = 0, airVol = 0, expVol = 0, maxSkuCbm = 0;
+  for (var i = 0; i < rows.length; i++) {
+    var r = calcSku(rows[i]);
+    perSku.push(r);
+    if (!r.valid) continue;
+    boxes += r.qty;
+    cbm += r.totalCbm;
+    weight += r.totalWt;
+    airVol += r.airVol;
+    expVol += r.expressVol;
+    if (r.totalCbm > maxSkuCbm) maxSkuCbm = r.totalCbm;
+  }
+  cbm = cRound(cbm, 4);
+  weight = cRound(weight, 2);
+  airVol = cRound(airVol, 2);
+  expVol = cRound(expVol, 2);
+  var rt = Math.max(cbm, weight / CBM_DATA.WM_KG_PER_RT);
+  var airCharge = Math.max(weight, airVol);
+  var expCharge = Math.max(weight, expVol);
+  return {
+    perSku: perSku,
+    boxes: boxes, cbm: cbm, weight: weight,
+    density: cbm > 0 ? cRound(weight / cbm, 1) : 0,
+    rt: rt,
+    seaVerdict: (weight / CBM_DATA.WM_KG_PER_RT > cbm)
+      ? "중량화물(Weight) — 중량 기준 청구"
+      : "부피화물(Volume) — CBM 기준 청구",
+    airVol: airVol, airCharge: airCharge,
+    airVerdict: (weight > airVol)
+      ? "실중량 기준 (밀도 > 166.7 kg/m³)"
+      : "부피중량 기준 (밀도 ≤ 166.7 kg/m³)",
+    expressVol: expVol, expressCharge: expCharge,
+    maxSkuCbm: maxSkuCbm
+  };
+}
+
+function containerSpec(c) {
+  var theo = cRound(c.L * c.W * c.H / 1000000000, 2);
+  return { code: c.code, L: c.L, W: c.W, H: c.H, payload: c.payload, theoVol: theo };
+}
+
+/* 컨테이너 4종 적재 시뮬레이션 — 04 시트 A섹션 */
+function containerPlan(summary, opts) {
+  opts = opts || {};
+  var fill = cNum(opts.fillRate, 85);
+  var use = cNum(opts.weightUse, 100);
+  if (fill <= 0) fill = 85;
+  if (use <= 0) use = 100;
+  var cbm = summary.cbm, wt = summary.weight;
+  var out = [];
+  for (var i = 0; i < CBM_DATA.CONTAINERS.length; i++) {
+    var sp = containerSpec(CBM_DATA.CONTAINERS[i]);
+    var usable = cRound(sp.theoVol * fill / 100, 2);
+    var maxPay = cRound(sp.payload * use / 100, 0);
+    var volNeed = (cbm > 0 && usable > 0) ? Math.ceil(cbm / usable) : 0;
+    var wtNeed = (wt > 0 && maxPay > 0) ? Math.ceil(wt / maxPay) : 0;
+    var need = Math.max(volNeed, wtNeed);
+    var volRate = (need > 0) ? cRound(cbm / (need * sp.theoVol) * 100, 1) : 0;
+    var wtRate = (need > 0) ? cRound(wt / (need * maxPay) * 100, 1) : 0;
+    out.push({
+      code: sp.code, theoVol: sp.theoVol, usable: usable, maxPayload: maxPay,
+      volNeed: volNeed, wtNeed: wtNeed, need: need,
+      volRate: volRate, wtRate: wtRate,
+      verdict: need === 0 ? "" : (wtNeed > volNeed ? "Weight-out (중량 제한)" : "Cube-out (용적 제한)"),
+      remain: need > 0 ? cRound(need * usable - cbm, 2) : 0
+    });
+  }
+  var rec = null;
+  for (var j = 0; j < out.length; j++) {
+    if (out[j].need === 1) { rec = out[j]; break; }
+  }
+  var recCode = rec ? rec.code : (cbm > 0 || wt > 0 ? "복수 대 필요" : "");
+  var recReason = !rec && (cbm > 0 || wt > 0)
+    ? "단일 컨테이너 용적·중량 초과 — 복수 대 또는 아래 LCL/FCL 비교"
+    : (rec ? "가장 작은 단일 컨테이너로 전체 화물 적재 가능 (용적·중량 모두)" : "");
+  var allCube = true;
+  for (var k = 0; k < out.length; k++) {
+    if (out[k].need > 0 && out[k].wtNeed > out[k].volNeed) allCube = false;
+  }
+  return {
+    fillRate: fill, weightUse: use,
+    rows: out,
+    recCode: recCode, recNeed: rec ? rec.need : 0, recReason: recReason,
+    overall: (cbm === 0 && wt === 0) ? "" : (allCube
+      ? "Cube-out (용적 제한) — 모든 유형에서 용적이 먼저 소진"
+      : "Weight-out 유형 포함 — 유형별 판정 열 확인")
+  };
+}
+
+/* LCL vs FCL 손익분기 — 07 시트 */
+function lclFclPlan(summary, plan, opts) {
+  opts = opts || {};
+  var fx = cNum(opts.fx, 1400);
+  var lclRate = cNum(opts.lclRate, 45);
+  var lclMin = cNum(opts.lclMin, 1);
+  var common = cNum(opts.common, 715000);
+  var lclOnly = cNum(opts.lclOnly, 225000);
+  var fclFixed = cNum(opts.fclFixed, 480000);
+  var rates = opts.fclRates || [1250, 1950, 2050, 2450];
+  var lclFixed = common + lclOnly;
+  var rt = Math.max(summary.rt, lclMin);
+  var lclTotal = (fx > 0 || rt > 0)
+    ? cRound(cRound(rt * lclRate, 2) * fx, 0) + lclFixed
+    : lclFixed;
+  var rows = [];
+  for (var i = 0; i < 4; i++) {
+    var code = CBM_DATA.CONTAINERS[i].code;
+    var fr = cNum(rates[i], 0);
+    var fcl1 = cRound(fr * fx + fclFixed, 0);
+    var need = plan.rows[i].need;
+    var usable = plan.rows[i].usable;
+    var fclTotal = need * fcl1 + common;
+    var diff = fclTotal - lclTotal;
+    var den = lclRate * fx;
+    var be = den === 0 ? 0 : cRound((fcl1 + common - lclFixed) / den, 1);
+    var verdict = be > usable ? "손익분기 > 적재한계 — LCL 유리 구간" : ("손익분기 " + be + " CBM 이상이면 FCL 유리");
+    rows.push({ code: code, fclRate: fr, fcl1: fcl1, need: need, fclTotal: fclTotal, diff: diff, breakeven: be, usable: usable, verdict: verdict });
+  }
+  var minIdx = 0;
+  for (var j = 1; j < rows.length; j++) {
+    if (rows[j].fclTotal < rows[minIdx].fclTotal) minIdx = j;
+  }
+  var minFcl = rows[minIdx].fclTotal;
+  var minCode = rows[minIdx].code;
+  var rec, save;
+  if (minFcl < lclTotal) {
+    rec = "FCL · " + minCode + " — LCL 대비 " + cRound(lclTotal - minFcl, 0) + "원 절감";
+    save = cRound(lclTotal - minFcl, 0);
+  } else {
+    rec = "LCL — 최저 FCL(" + minCode + ") 대비 " + cRound(minFcl - lclTotal, 0) + "원 절감";
+    save = cRound(minFcl - lclTotal, 0);
+  }
+  var be40 = rows[1].breakeven;
+  var position = summary.cbm >= be40
+    ? "현재 " + cRound(summary.cbm, 2) + " CBM ≥ 40GP 손익분기 " + be40 + " CBM — FCL 검토 구간"
+    : "현재 " + cRound(summary.cbm, 2) + " CBM < 40GP 손익분기 " + be40 + " CBM — LCL 유리 구간";
+  return {
+    fx: fx, lclRate: lclRate, lclMin: lclMin, common: common, lclOnly: lclOnly, fclFixed: fclFixed,
+    lclFixedTotal: lclFixed, rt: rt, lclTotal: lclTotal,
+    rows: rows, minFcl: minFcl, minCode: minCode, recommend: rec, savings: save, position: position
+  };
+}
+
+if (typeof module !== "undefined" && module.exports) {
+  module.exports = { CBM_DATA: CBM_DATA, calcSku: calcSku, summarizeCargo: summarizeCargo, containerPlan: containerPlan, lclFclPlan: lclFclPlan, summary: summarizeCargo };
+}
+
+</script>
+<script>
+(function(){
+  "use strict";
+  var $ = function(id){ return document.getElementById(id); };
+  var MAX_ROWS = 20;
+  var DEFAULTS = [
+    { name: "LED 패널등 600x600 (4입)", L: 63, W: 63, H: 8, unit: "cm", weight: 11.5, qty: 120, stack: "Y", rotate: "Y" },
+    { name: "충전식 전동공구 세트", L: 48, W: 36, H: 28, unit: "cm", weight: 14.2, qty: 150, stack: "N", rotate: "Y" },
+    { name: "자동차 브레이크 패드", L: 400, W: 300, H: 220, unit: "mm", weight: 16.8, qty: 200, stack: "Y", rotate: "N" }
+  ];
+
+  function num0(x){ return Math.round(x).toLocaleString("ko-KR"); }
+  function numf(x, d){ return (isFinite(x) ? x : 0).toLocaleString("ko-KR", { minimumFractionDigits: 0, maximumFractionDigits: d }); }
+  function val(row, f){ return row.querySelector('[data-f="' + f + '"]'); }
+
+  function makeRow(sku){
+    var div = document.createElement("div");
+    div.className = "sku-row";
+    div.setAttribute("data-row", "");
+    function inp(f, type, v, extra){
+      return '<input data-f="' + f + '" type="' + type + '"' + (type === "number" ? ' inputmode="decimal" min="0" step="any"' : '') + (extra || '') + ' value="' + v + '">';
+    }
+    function sel(f, v, opts){
+      return '<select data-f="' + f + '">' + opts.map(function(o){ return '<option value="' + o + '"' + (o === v ? " selected" : "") + '>' + o + '</option>'; }).join("") + '</select>';
+    }
+    div.innerHTML =
+      '<label class="f f-name"><span>품명</span>' + inp("name", "text", sku.name || "", ' placeholder="예: LED 패널등 600x600"') + '</label>' +
+      '<label class="f"><span>가로</span>' + inp("L", "number", sku.L) + '</label>' +
+      '<label class="f"><span>세로</span>' + inp("W", "number", sku.W) + '</label>' +
+      '<label class="f"><span>높이</span>' + inp("H", "number", sku.H) + '</label>' +
+      '<label class="f"><span>단위</span>' + sel("unit", sku.unit || "cm", ["cm", "mm", "in"]) + '</label>' +
+      '<label class="f"><span>박스당 실중량(kg)</span>' + inp("weight", "number", sku.weight) + '</label>' +
+      '<label class="f"><span>박스 수량</span>' + inp("qty", "number", sku.qty) + '</label>' +
+      '<label class="f"><span>적층</span>' + sel("stack", sku.stack || "Y", ["Y", "N"]) + '</label>' +
+      '<label class="f"><span>회전</span>' + sel("rotate", sku.rotate || "Y", ["Y", "N"]) + '</label>' +
+      '<button type="button" class="del" data-del aria-label="이 품목 삭제" title="이 품목 삭제">✕</button>' +
+      '<div class="sku-out" data-out></div>';
+    return div;
+  }
+
+  function readRows(){
+    var rows = [];
+    var els = $("sku-rows").querySelectorAll("[data-row]");
+    for (var i = 0; i < els.length; i++){
+      var el = els[i];
+      rows.push({
+        name: val(el, "name").value,
+        L: parseFloat(val(el, "L").value),
+        W: parseFloat(val(el, "W").value),
+        H: parseFloat(val(el, "H").value),
+        unit: val(el, "unit").value,
+        weight: parseFloat(val(el, "weight").value),
+        qty: parseFloat(val(el, "qty").value),
+        stack: val(el, "stack").value,
+        rotate: val(el, "rotate").value
+      });
+    }
+    return rows;
+  }
+
+  function render(){
+    var rows = readRows();
+    var s = summarizeCargo(rows);
+    var plan = containerPlan(s, { fillRate: parseFloat($("s-fill").value), weightUse: parseFloat($("s-use").value) });
+    var lcl = lclFclPlan(s, plan, {
+      fx: parseFloat($("l-fx").value), lclRate: parseFloat($("l-rate").value), lclMin: parseFloat($("l-min").value),
+      common: parseFloat($("l-common").value), lclOnly: parseFloat($("l-only").value), fclFixed: parseFloat($("l-fclfixed").value),
+      fclRates: [parseFloat($("l-f20gp").value), parseFloat($("l-f40gp").value), parseFloat($("l-f40hc").value), parseFloat($("l-f45hc").value)]
+    });
+
+    /* SKU 행 아래 결과 */
+    var els = $("sku-rows").querySelectorAll("[data-row]");
+    for (var i = 0; i < els.length; i++){
+      var out = els[i].querySelector("[data-out]");
+      var r = s.perSku[i];
+      if (r && r.valid){
+        out.className = "sku-out";
+        out.innerHTML = "박스 <b>" + r.boxCbm.toFixed(4) + " m³</b> · 총 <b>" + numf(r.totalCbm, 4) + " m³</b> · <b>" + numf(r.totalWt, 2) + " kg</b> · 항공 부피 <b>" + numf(r.airVol, 1) + " kg</b>";
+      } else {
+        out.className = "sku-out";
+        out.textContent = "가로·세로·높이·수량을 입력하면 자동 계산됩니다.";
+      }
+    }
+    $("rowcount").textContent = els.length + " / " + MAX_ROWS + "행";
+    $("add-sku").disabled = els.length >= MAX_ROWS;
+    $("add-sku").style.opacity = els.length >= MAX_ROWS ? "0.5" : "";
+
+    /* 요약 타일 */
+    $("o-boxes").innerHTML = num0(s.boxes) + ' <small>박스</small>';
+    $("o-cbm").innerHTML = s.cbm.toFixed(3) + ' <small>m³</small>';
+    $("o-weight").innerHTML = numf(s.weight, 2) + ' <small>kg</small>';
+    $("o-density").innerHTML = s.density.toFixed(1) + ' <small>kg/m³</small>';
+    $("o-rt").innerHTML = numf(s.rt, 3) + ' <small>R/T</small>';
+    $("o-sea-verdict").textContent = s.cbm > 0 || s.weight > 0 ? s.seaVerdict : "–";
+    $("o-airvol").innerHTML = numf(s.airVol, 2) + ' <small>kg</small>';
+    $("o-aircharge").innerHTML = numf(s.airCharge, 2) + ' <small>kg</small>';
+    $("o-air-verdict").textContent = s.cbm > 0 || s.weight > 0 ? s.airVerdict : "–";
+    $("o-expvol").innerHTML = numf(s.expressVol, 2) + ' <small>kg</small>';
+    $("o-expcharge").innerHTML = numf(s.expressCharge, 2) + ' <small>kg</small>';
+    $("o-maxsku").innerHTML = numf(s.maxSkuCbm, 4) + ' <small>m³</small>';
+
+    /* 컨테이너 표 */
+    var cbody = $("t-cont");
+    cbody.innerHTML = "";
+    plan.rows.forEach(function(c){
+      var tr = document.createElement("tr");
+      tr.innerHTML =
+        "<td><b>" + c.code + "</b></td>" +
+        "<td>" + numf(c.theoVol, 2) + "</td>" +
+        "<td>" + numf(c.usable, 2) + "</td>" +
+        "<td>" + num0(c.maxPayload) + "</td>" +
+        "<td>" + num0(c.volNeed) + "</td>" +
+        "<td>" + num0(c.wtNeed) + "</td>" +
+        "<td><b>" + num0(c.need) + "</b></td>" +
+        "<td>" + c.volRate.toFixed(1) + "%</td>" +
+        "<td>" + c.wtRate.toFixed(1) + "%</td>" +
+        "<td class=\"txt\">" + c.verdict + "</td>" +
+        "<td>" + numf(c.remain, 2) + "</td>";
+      cbody.appendChild(tr);
+    });
+    var rec = $("o-rec");
+    if (s.cbm > 0 || s.weight > 0){
+      rec.hidden = false;
+      var recTxt = plan.recCode === "복수 대 필요"
+        ? "추천: <b>단일 컨테이너로 부족 (복수 대 필요)</b>"
+        : (plan.recCode ? "추천: <b>" + plan.recCode + " × " + num0(plan.recNeed) + "대</b>" : "");
+      rec.innerHTML = recTxt + '<span class="why">' + plan.overall + " · " + plan.recReason + "</span>";
+    } else {
+      rec.hidden = true;
+      rec.innerHTML = "";
+    }
+
+    /* LCL vs FCL 표 */
+    var lbody = $("t-lcl");
+    lbody.innerHTML = "";
+    lcl.rows.forEach(function(x){
+      var tr = document.createElement("tr");
+      tr.innerHTML =
+        "<td><b>" + x.code + "</b></td>" +
+        "<td>" + num0(x.fclRate) + "</td>" +
+        "<td>" + num0(x.fcl1) + "</td>" +
+        "<td>" + num0(x.need) + "</td>" +
+        "<td>" + num0(x.fclTotal) + "</td>" +
+        "<td>" + num0(lcl.lclTotal) + "</td>" +
+        "<td class=\"" + (x.diff < 0 ? "neg" : "") + "\">" + num0(x.diff) + "</td>" +
+        "<td>" + x.breakeven.toFixed(1) + "</td>" +
+        "<td>" + numf(x.usable, 2) + "</td>" +
+        "<td class=\"txt\">" + x.verdict + "</td>";
+      lbody.appendChild(tr);
+    });
+    $("o-lcl-rec").textContent = (s.cbm > 0 || s.weight > 0) ? lcl.recommend : "화물을 입력하세요";
+    $("o-lcl-pos").textContent = (s.cbm > 0 || s.weight > 0) ? lcl.position : "–";
+    $("o-lcl-total").textContent = num0(lcl.lclTotal) + "원";
+    $("o-lcl-rt").textContent = "R/T " + numf(lcl.rt, 3) + " × " + num0(lcl.lclRate) + " USD × " + num0(lcl.fx) + "원 + 부대비 " + num0(lcl.lclFixedTotal) + "원";
+    $("o-lcl-minfcl").textContent = num0(lcl.minFcl) + "원";
+    $("o-lcl-mincode").textContent = "최저 유형: " + lcl.minCode;
+  }
+
+  function addRow(sku){
+    var el = makeRow(sku);
+    $("sku-rows").appendChild(el);
+    return el;
+  }
+
+  $("add-sku").addEventListener("click", function(){
+    if ($("sku-rows").querySelectorAll("[data-row]").length >= MAX_ROWS) return;
+    var el = addRow({ name: "", L: "", W: "", H: "", unit: "cm", weight: "", qty: 1, stack: "Y", rotate: "Y" });
+    render();
+    var n = el.querySelector('[data-f="name"]');
+    if (n) n.focus();
+  });
+
+  $("sku-rows").addEventListener("click", function(ev){
+    var t = ev.target;
+    if (t && t.getAttribute && t.getAttribute("data-del") !== null){
+      var row = t.closest("[data-row]");
+      if (row) row.parentNode.removeChild(row);
+      render();
+    }
+  });
+
+  var mainEl = document.querySelector("main");
+  mainEl.addEventListener("input", render);
+  mainEl.addEventListener("change", render);
+
+  /* 테마 토글 (허브와 같은 저장 키) */
+  var btn = $("themeToggle");
+  function label(){
+    var dark = document.documentElement.getAttribute("data-theme") === "dark";
+    btn.textContent = dark ? "밝은 테마" : "어두운 테마";
+  }
+  if (btn){
+    label();
+    btn.addEventListener("click", function(){
+      var next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      document.documentElement.setAttribute("data-theme", next);
+      try { localStorage.setItem("ryuco-hub-theme", next); } catch (e) {}
+      label();
+    });
+  }
+
+  DEFAULTS.forEach(function(d){ addRow(d); });
+  render();
+})();
+</script>
+</body>
+</html>

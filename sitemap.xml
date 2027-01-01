@@ -2,7 +2,7 @@
 <sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <sitemap>
     <loc>https://suapapa79.github.io/sitemap-hub.xml</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2027-01-01</lastmod>
   </sitemap>
   <sitemap>
     <loc>https://suapapa79.github.io/landed-cost-calc/sitemap.xml</loc>
@@ -19,5 +19,13 @@
   <sitemap>
     <loc>https://suapapa79.github.io/EU-Pay-Gap-Check/sitemap.xml</loc>
     <lastmod>2026-12-27</lastmod>
+  </sitemap>
+  <sitemap>
+    <loc>https://suapapa79.github.io/seller-margin-calc/sitemap.xml</loc>
+    <lastmod>2027-01-01</lastmod>
+  </sitemap>
+  <sitemap>
+    <loc>https://suapapa79.github.io/cbm-calc/sitemap.xml</loc>
+    <lastmod>2027-01-01</lastmod>
   </sitemap>
 </sitemapindex>
