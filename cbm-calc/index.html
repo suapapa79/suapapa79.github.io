@@ -236,6 +236,9 @@ table.data td.pos{color:var(--ok);font-weight:700}
 .skip{position:absolute;left:-9999px}
 .skip:focus{left:12px;top:12px;background:var(--accent);color:var(--accent-ink);padding:8px 12px;border-radius:8px;z-index:10}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.only-mobile{display:none}
+@media (max-width:720px){.only-mobile{display:block;font-size:11.5px;color:var(--muted);margin:8px 0 0}}
+#t-sens-table{min-width:0}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 
 table.data th.txt,table.data td.txt{text-align:left;white-space:normal}
@@ -324,6 +327,7 @@ details.more summary{cursor:pointer;font-size:13px;font-weight:700;color:var(--a
         <tbody id="t-cont"></tbody>
       </table>
     </div>
+    <p class="only-mobile">표가 넓어 좌우로 넘겨서 볼 수 있습니다. →</p>
   </section>
 
   <section class="panel" aria-labelledby="h-lcl">
@@ -385,6 +389,7 @@ details.more summary{cursor:pointer;font-size:13px;font-weight:700;color:var(--a
         <tbody id="t-lcl"></tbody>
       </table>
     </div>
+    <p class="only-mobile">표가 넓어 좌우로 넘겨서 볼 수 있습니다. →</p>
   </section>
 
   <section class="notes" aria-label="기준과 한계">
